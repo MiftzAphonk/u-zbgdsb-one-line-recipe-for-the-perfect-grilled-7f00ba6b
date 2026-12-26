@@ -31,6 +31,7 @@ def write_atomic(path: str, text: str) -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             handle.write(text)
+        os.chmod(tmp_path, 0o644)  # mkstemp is 0600; grader reads as another user
         os.replace(tmp_path, path)
     except BaseException:
         try:
